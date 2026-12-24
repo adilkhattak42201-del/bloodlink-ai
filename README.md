@@ -9,6 +9,13 @@
   <sub>Hackathon prototype · Demo data only · No real patient or donor records</sub>
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Streamlit-App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" />
+  <img src="https://img.shields.io/badge/Google%20Gemini-AI-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Gemini AI" />
+  <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+  <img src="https://img.shields.io/badge/WhatsApp-Contact-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp" />
+</p>
+
 ## Problem
 
 Families in Karachi often struggle to find blood donors quickly. Manual calls and messages are slow, and missed time can cost lives.
@@ -16,6 +23,13 @@ Families in Karachi often struggle to find blood donors quickly. Manual calls an
 ## Solution
 
 **BloodLink AI** is a lightweight Streamlit web app that helps requesters register blood needs, fill request forms with Gemini AI (English or Roman Urdu), match available donors, and contact them on WhatsApp — with an admin panel and automatic Excel export.
+
+## Dashboard Preview
+
+<p align="center">
+  <img src="screenshots/1-home.png" width="100%" alt="BloodLink AI home dashboard with donor counts and blood group chart" />
+</p>
+<p align="center"><sub>Home dashboard — donor counts and blood-group availability chart</sub></p>
 
 ## Features
 
@@ -60,13 +74,21 @@ python -m streamlit run app.py
 
 ## Screenshots
 
-| Screen | Preview |
-|---|---|
-| **Home dashboard** — donor counts & blood-group chart | ![Home dashboard](screenshots/1-home.png) |
-| **Donor registration** — register and save donors | ![Donor registration](screenshots/2-donor.png) |
-| **Gemini AI form filling** — English or Roman Urdu request | ![Gemini request filling](screenshots/3-gemini.png) |
-| **Matched donors** — contact donors with WhatsApp | ![Matched donors](screenshots/4-donors.png) |
-| **Admin panel** — password-protected status management | ![Admin panel](screenshots/5-admin.png) |
+### Donor Registration
+<p align="center"><img src="screenshots/2-donor.png" width="100%" alt="Donor registration form and list" /></p>
+<p align="center"><sub>Register donors with blood group, area, and contact details</sub></p>
+
+### Gemini AI Form Filling
+<p align="center"><img src="screenshots/3-gemini.png" width="100%" alt="Gemini AI fills blood request form in English or Roman Urdu" /></p>
+<p align="center"><sub>Type a request in English or Roman Urdu — Gemini fills the form (no guessing)</sub></p>
+
+### Matched Donors + WhatsApp Contact
+<p align="center"><img src="screenshots/4-donors.png" width="100%" alt="Matched donors list with WhatsApp contact" /></p>
+<p align="center"><sub>Matched donors shown with quick WhatsApp contact action</sub></p>
+
+### Admin Panel
+<p align="center"><img src="screenshots/5-admin.png" width="100%" alt="Password-protected admin panel for request status management" /></p>
+<p align="center"><sub>Password-protected admin panel — manage request status (Pending / Found / Closed)</sub></p>
 
 ## Project Structure
 
