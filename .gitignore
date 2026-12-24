@@ -1,0 +1,11 @@
+# Local environment variables and API keys
+.env
+
+# SQLite databases and Excel exports
+*.db
+*.xlsx
+
+# Python bytecode caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
