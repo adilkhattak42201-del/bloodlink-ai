@@ -1,74 +1,88 @@
-# 🩸 BloodLink AI
+﻿# BloodLink AI
 
-BloodLink AI is a small hackathon prototype that helps families in Karachi find blood donors.
+<p align="center">
+  <img src="screenshots/bloodlink-showcase.png" width="100%" alt="BloodLink AI — Karachi blood donor network with Gemini AI form filling, smart matching and WhatsApp contact" />
+</p>
 
-> **Important:** BloodLink AI only helps you contact donors. Final screening and matching are done by the hospital or blood bank.
+<p align="center">
+  <b>Find blood donors in Karachi — fast, simple, and AI-assisted.</b><br/>
+  <sub>Hackathon prototype · Demo data only · No real patient or donor records</sub>
+</p>
 
-## Run the app (Windows)
+## Problem
 
-Double-click `start.bat` in this folder. It starts the app and opens `http://127.0.0.1:8502`.
+Families in Karachi often struggle to find blood donors quickly. Manual calls and messages are slow, and missed time can cost lives.
 
-Or run it by hand in PowerShell from this folder:
+## Solution
 
-```powershell
-& "C:\Users\Adil\OneDrive\Desktop\nexora-ai\.venv\Scripts\python.exe" -m streamlit run app.py --server.address 127.0.0.1 --server.port 8502
+**BloodLink AI** is a lightweight Streamlit web app that helps requesters register blood needs, fill request forms with Gemini AI (English or Roman Urdu), match available donors, and contact them on WhatsApp — with an admin panel and automatic Excel export.
+
+## Features
+
+| Feature | Description |
+|---|---|
+| **Home dashboard** | Live donor/request counts and a blood-group availability chart at a glance |
+| **Donor registration** | Register donors with name, blood group, area, and contact details (stored in SQLite) |
+| **Gemini request filling** | Type a request in English or Roman Urdu and let Gemini fill the form — missing details are never guessed |
+| **Donor matching** | Matches requests with available donors and shows a WhatsApp button for instant contact |
+| **Password-protected Admin panel** | Admin login to review records and update request status: **Pending / Found / Closed** |
+| **Automatic Excel export** | Every donor/request save and status change updates `bloodlink_data.xlsx` automatically (SQLite remains the main database) |
+
+## Tech Stack
+
+- **Frontend:** Streamlit (Python) — red & white theme
+- **AI:** Google Gemini API — blood request extraction/form filling
+- **Database:** SQLite (`bloodlink.db`)
+- **Export:** openpyxl → `bloodlink_data.xlsx`
+- **Auth:** Admin password via `.env` (`ADMIN_PASSWORD`); empty password disables Admin
+
+## How to Run
+
+Run these after completing setup:
+
+```bash
+pip install -r requirements.txt
+python seed.py
+python -m streamlit run app.py
 ```
+
+- `seed.py` adds **fake demo donors** (names start with "Demo", phone numbers are not real) so you can test matching and export safely.
+- After starting, open `http://localhost:8501`.
 
 ## Setup
 
 1. Copy `.env.example` to `.env`.
-2. Add your values to `.env`:
-   - `GEMINI_API_KEY` - free key from https://aistudio.google.com/apikey
-   - `GEMINI_MODEL` - leave blank to use the current default Flash model, or enter a model name
-   - `ADMIN_PASSWORD` - password for the Admin page
+2. Add your values in `.env`:
+   - `GEMINI_API_KEY` — your Gemini API key
+   - `GEMINI_MODEL` — optional model name (leave blank for default)
+   - `ADMIN_PASSWORD` — password for the Admin page
 3. Never share or commit `.env`.
 
-## Files
+## Screenshots
+
+| Screen | Preview |
+|---|---|
+| **Home dashboard** — donor counts & blood-group chart | ![Home dashboard](screenshots/1-home.png) |
+| **Donor registration** — register and save donors | ![Donor registration](screenshots/2-donor.png) |
+| **Gemini AI form filling** — English or Roman Urdu request | ![Gemini request filling](screenshots/3-gemini.png) |
+| **Matched donors** — contact donors with WhatsApp | ![Matched donors](screenshots/4-donors.png) |
+| **Admin panel** — password-protected status management | ![Admin panel](screenshots/5-admin.png) |
+
+## Project Structure
 
 | File | Purpose |
-|------|---------|
-| `app.py` | Streamlit screens (red and white theme) |
-| `database.py` | SQLite tables and simple query helpers |
-| `seed.py` | Fake demo data, clearly labelled: run `python seed.py` |
-| `ai.py` | Gemini extraction of blood requests (step 3) |
-| `exporter.py` | openpyxl export to `bloodlink_data.xlsx` |
-| `bloodlink_data.xlsx` | Local Excel snapshot with Donors and Requests sheets |
-| `requirements.txt` | Python packages |
-| `.env.example` | Template for settings |
-| `start.bat` | One-click start on Windows |
-| `bloodlink.db` | SQLite database file (created on first run) |
+|---|---|
+| `app.py` | Streamlit app (UI, forms, matching, admin) |
+| `ai.py` | Gemini request extraction / form filling |
+| `database.py` | SQLite tables and query helpers |
+| `seed.py` | Adds fake demo donor data |
+| `exporter.py` | Exports donors/requests to Excel |
+| `requirements.txt` | Python dependencies |
+| `.env.example` | Environment variable template |
 
-## Need Blood AI
+## Important Note
 
-1. Open **Need Blood** and type a request in English or Roman Urdu.
-2. Click **Fill form with Gemini**.
-3. Review the form and complete any blank fields. Missing details are never guessed.
-4. Click **Save request and find donors**. Manual entry still works if Gemini fails.
+BloodLink AI only helps you **contact donors**. Final screening and matching must be done by the hospital or blood bank. The included donor data is **demo data only**.
 
-## Excel export
-
-Every donor/request save and request status change updates `bloodlink_data.xlsx`.
-SQLite remains the main database. If Excel has the file open or export fails,
-the save still succeeds and the app shows a short warning. The workbook contains
-donor contact details, so keep it private.
-
-## Admin
-
-Set `ADMIN_PASSWORD` in `.env`, then open **Admin** in the sidebar. An empty
-password disables Admin. After login, requests can be marked **Pending**,
-**Found**, or **Closed**.
-
-## Demo data
-
-Run this once to add 30 fake demo donors (names start with "Demo", phone numbers are fake):
-
-```powershell
-& "C:\Users\Adil\OneDrive\Desktop\nexora-ai\.venv\Scripts\python.exe" seed.py
-```
-
-## Status
-
-- [x] Step 1: Database and donor registration
-- [x] Step 2: Blood request and matching
-- [x] Step 3: Gemini request extraction
-- [ ] Step 4: Admin page and UI polish
+---
+<p align="center"><sub>Built for hackathon demo · Karachi, Pakistan · No real patient data</sub></p>

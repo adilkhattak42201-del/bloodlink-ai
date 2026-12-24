@@ -81,7 +81,7 @@ st.markdown("""
 with st.sidebar:
     st.markdown("## 🩸 BloodLink AI")
     st.caption("Blood donor network for Karachi")
-    page = st.radio("Go to", ["Donate Blood", "Need Blood", "Admin"])
+    page = st.radio("Go to", ["Home", "Donate Blood", "Need Blood", "Admin"])
 
 
 # ---------- Small helpers ----------
@@ -130,6 +130,28 @@ def request_message(req):
 
 
 # ---------- Pages ----------
+def home_page():
+    st.subheader("Home")
+    donors = database.list_donors()
+    requests = database.list_requests()
+
+    card1, card2, card3 = st.columns(3)
+    card1.metric("Total donors", len(donors))
+    card2.metric("Total requests", len(requests))
+    card3.metric("Requests marked Found", sum(r["status"] == "Found" for r in requests))
+    st.caption("Demo data is included in these counts when present.")
+
+    st.subheader("Donors by blood group")
+    groups = database.BLOOD_GROUPS
+    counts = [sum(d["blood_group"] == group for d in donors) for group in groups]
+    st.bar_chart(
+        {"Blood group": groups, "Donors": counts},
+        x="Blood group",
+        y="Donors",
+        sort=False,
+    )
+
+
 def donate_page():
     st.subheader("Become a donor")
     st.write("Register in 30 seconds. Your phone number is never shown publicly.")
@@ -526,7 +548,9 @@ def admin_page():
                     st.rerun()
 
 
-if page == "Donate Blood":
+if page == "Home":
+    home_page()
+elif page == "Donate Blood":
     donate_page()
 elif page == "Need Blood":
     need_blood_page()
